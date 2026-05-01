@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio Temático - Exequiel Abraham</title>
+
+  <!-- Fuentes Premium -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap"
+    rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              bg: '#0B0F19',       // Fondo principal
+              card: '#111827',     // Fondo de tarjetas
+              border: '#1F2937',   // Bordes sutiles
+              logistic: '#3b82f6', // Azul - Logística
+              ops: '#8B5CF6',      // Púrpura - Operaciones
+              ai: '#10B981',       // Esmeralda - IA
+              edu: '#F59E0B'       // Ambar - Educación
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- React & ReactDOM -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+  <!-- Framer Motion & Babel -->
+  <script src="https://unpkg.com/framer-motion@11.1.7/dist/framer-motion.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    body,
+    html {
+      margin: 0;
+      padding: 0;
+      background-color: #0B0F19;
+      color: #F3F4F6;
+      overflow: hidden;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(156, 163, 175, 0.3);
+      border-radius: 4px;
+    }
+
+    /* Patrón de fondo tecnológico sutil */
+    .tech-bg {
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 40px 40px, 120px 120px, 120px 120px;
+    }
+
+    /* Clases explícitas para colores dinámicos (evita purgado de Tailwind CDN) */
+    .bg-brand-logistic { background-color: #3b82f6; }
+    .text-brand-logistic { color: #3b82f6; }
+    .hover\:border-brand-logistic:hover { border-color: #3b82f6; }
+
+    .bg-brand-ops { background-color: #8B5CF6; }
+    .text-brand-ops { color: #8B5CF6; }
+    .hover\:border-brand-ops:hover { border-color: #8B5CF6; }
+
+    .bg-brand-ai { background-color: #10B981; }
+    .text-brand-ai { color: #10B981; }
+    .hover\:border-brand-ai:hover { border-color: #10B981; }
+
+    .bg-brand-edu { background-color: #F59E0B; }
+    .text-brand-edu { color: #F59E0B; }
+    .hover\:border-brand-edu:hover { border-color: #F59E0B; }
+
+    /* Estilos para impresión (Optimización para RRHH y ATS) */
+    @media print {
+      body, html { overflow: auto !important; background-color: #fff !important; color: #000 !important; }
+      .tech-bg { background-image: none !important; }
+      * { color: #000 !important; border-color: #ddd !important; box-shadow: none !important; }
+      header { padding: 0 !important; margin-bottom: 2rem !important; }
+      main { display: block !important; }
+      .group { break-inside: avoid; margin-bottom: 2rem; border: 1px solid #ccc !important; }
+      svg, img, button { display: none !important; } /* Ocultar UI interactiva al imprimir */
+      .bg-brand-card\/80, .bg-brand-card\/60, .bg-brand-card { background-color: #fff !important; }
+      h1, h2, h3, p, span, div, strong, li { color: #000 !important; }
+      .fixed, .uppercase.tracking-wider, .border-t { display: none !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+    const { motion, AnimatePresence } = window.Motion;
+
+    // ==========================================
+    // COMPONENTES SVG ANIMADOS (Metáforas Visuales)
+    // ==========================================
+
+    const AnimationLogistics = () => (
+      <div className="relative w-full h-48 bg-brand-logistic/5 rounded-xl border border-brand-logistic/20 overflow-hidden flex items-center justify-center">
+        {/* Carretera */}
+        <div className="absolute top-[96px] left-0 w-full h-1 bg-brand-logistic/30">
+          <motion.div
+            animate={{ x: [0, -40] }}
+            transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
+            className="w-full h-full"
+            style={{ backgroundImage: 'linear-gradient(90deg, transparent 50%, #3b82f6 50%)', backgroundSize: '40px 100%' }}
+          />
+        </div>
+        {/* Camioncito animado */}
+        <motion.div
+          animate={{ y: [-2, 2, -2] }}
+          transition={{ repeat: Infinity, duration: 0.5, ease: "easeInOut" }}
+          className="absolute z-10"
+          style={{ bottom: 'calc(100% - 96px)' }}
+        >
+          <svg width="80" height="40" viewBox="0 0 80 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 15 H50 V35 H5 Z" fill="#2563EB" /> {/* Caja del camión */}
+            <path d="M50 20 H65 L70 25 V35 H50 Z" fill="#60A5FA" /> {/* Cabina */}
+            {/* Rueda trasera (en la línea) */}
+            <circle cx="15" cy="35" r="5" fill="#1F2937" stroke="#9CA3AF" strokeWidth="2" />
+            {/* Rueda delantera caja (en la línea) */}
+            <circle cx="45" cy="35" r="5" fill="#1F2937" stroke="#9CA3AF" strokeWidth="2" />
+            {/* Rueda delantera cabina (en la línea) */}
+            <circle cx="65" cy="35" r="5" fill="#1F2937" stroke="#9CA3AF" strokeWidth="2" />
+            
+            <path d="M55 22 H63 V26 H55 Z" fill="#0B0F19" /> {/* Ventana */}
+            {/* Movimiento de velocidad */}
+            <motion.path animate={{ x: [-10, -30], opacity: [1, 0] }} transition={{ repeat: Infinity, duration: 0.6 }} d="M0 25 H-15" stroke="#3b82f6" strokeWidth="2" strokeLinecap="round" />
+            <motion.path animate={{ x: [-5, -20], opacity: [1, 0] }} transition={{ repeat: Infinity, duration: 0.4, delay: 0.2 }} d="M-5 30 H-15" stroke="#3b82f6" strokeWidth="2" strokeLinecap="round" />
+          </svg>
+        </motion.div>
+      </div>
+    );
+
+    const AnimationOperations = () => (
+      <div className="relative w-full h-48 bg-brand-ops/5 rounded-xl border border-brand-ops/20 overflow-hidden flex items-center justify-center gap-6">
+        {/* Gráfico Financiero/Stock */}
+        <div className="flex items-end gap-2 h-20">
+          {[1, 2, 3, 4].map((i) => (
+            <motion.div
+              key={i}
+              animate={{ height: ['40%', '100%', '60%', '40%'] }}
+              transition={{ repeat: Infinity, duration: 2 + i * 0.5, ease: "easeInOut" }}
+              className="w-4 bg-brand-ops/60 rounded-t-sm"
+            />
+          ))}
+        </div>
+        {/* Engranajes */}
+        <div className="relative w-[84px] h-[48px]">
+          <motion.svg animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 6, ease: "linear" }} className="absolute top-0 right-0" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </motion.svg>
+          <motion.svg initial={{ rotate: 22.5 }} animate={{ rotate: -337.5 }} transition={{ repeat: Infinity, duration: 6, ease: "linear" }} className="absolute top-0 left-0" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </motion.svg>
+        </div>
+      </div>
+    );
+
+    const AnimationAI = () => (
+      <div className="relative w-full h-48 bg-brand-ai/5 rounded-xl border border-brand-ai/20 overflow-hidden flex items-center justify-center">
+        <svg width="120" height="120" viewBox="0 0 120 120">
+          {/* Conexiones Neuronales */}
+          <motion.line x1="60" y1="60" x2="20" y2="20" stroke="#10B981" strokeWidth="2" animate={{ opacity: [0.2, 1, 0.2] }} transition={{ repeat: Infinity, duration: 1.5 }} />
+          <motion.line x1="60" y1="60" x2="100" y2="30" stroke="#10B981" strokeWidth="2" animate={{ opacity: [0.2, 1, 0.2] }} transition={{ repeat: Infinity, duration: 2 }} />
+          <motion.line x1="60" y1="60" x2="30" y2="100" stroke="#10B981" strokeWidth="2" animate={{ opacity: [0.2, 1, 0.2] }} transition={{ repeat: Infinity, duration: 1.8 }} />
+          <motion.line x1="60" y1="60" x2="90" y2="90" stroke="#10B981" strokeWidth="2" animate={{ opacity: [0.2, 1, 0.2] }} transition={{ repeat: Infinity, duration: 1.2 }} />
+
+          {/* Nodos Periféricos */}
+          <circle cx="20" cy="20" r="4" fill="#34D399" />
+          <circle cx="100" cy="30" r="4" fill="#34D399" />
+          <circle cx="30" cy="100" r="4" fill="#34D399" />
+          <circle cx="90" cy="90" r="4" fill="#34D399" />
+
+          {/* Paquetes de datos viajando (Neural Pulse) */}
+          <motion.circle r="2" fill="#34D399" animate={{ cx: [20, 60], cy: [20, 60], opacity: [0, 1, 0] }} transition={{ repeat: Infinity, duration: 1.5, ease: "linear" }} />
+          <motion.circle r="2" fill="#34D399" animate={{ cx: [100, 60], cy: [30, 60], opacity: [0, 1, 0] }} transition={{ repeat: Infinity, duration: 2, ease: "linear" }} />
+          <motion.circle r="2" fill="#34D399" animate={{ cx: [30, 60], cy: [100, 60], opacity: [0, 1, 0] }} transition={{ repeat: Infinity, duration: 1.8, ease: "linear" }} />
+          <motion.circle r="2" fill="#34D399" animate={{ cx: [90, 60], cy: [90, 60], opacity: [0, 1, 0] }} transition={{ repeat: Infinity, duration: 1.2, ease: "linear" }} />
+
+          {/* Núcleo Central IA */}
+          <motion.circle cx="60" cy="60" r="16" fill="#10B981" opacity="0.2" animate={{ scale: [1, 1.5, 1], opacity: [0.2, 0.5, 0.2] }} transition={{ repeat: Infinity, duration: 2 }} />
+          <circle cx="60" cy="60" r="8" fill="#10B981" />
+          <motion.path
+            d="M52 60 A8 8 0 0 1 68 60"
+            stroke="#0B0F19" strokeWidth="2" fill="none"
+            animate={{ rotate: [0, 360] }} transition={{ repeat: Infinity, duration: 4, ease: "linear", transformOrigin: "60px 60px" }}
+          />
+        </svg>
+      </div>
+    );
+
+    const AnimationEducation = () => (
+      <div className="relative w-full h-48 bg-brand-edu/5 rounded-xl border border-brand-edu/20 overflow-hidden flex items-center justify-center">
+        {/* Resplandor de fondo pulsante */}
+        <motion.div 
+          className="absolute w-24 h-24 bg-brand-edu/20 rounded-full blur-xl"
+          animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0.8, 0.5] }}
+          transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
+        />
+        {/* Holograma de Birrete/Libro */}
+        <motion.svg className="relative z-10" animate={{ y: [-5, 5, -5] }} transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }} width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+          <path d="M6 12v5c3 3 9 3 12 0v-5" />
+          <motion.path
+            d="M12 22 L12 15"
+            stroke="#FCD34D" strokeWidth="1" strokeDasharray="2 2"
+            animate={{ strokeDashoffset: [0, 10] }} transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
+          />
+        </motion.svg>
+        <div className="absolute bottom-4 w-32 h-2 bg-brand-edu/20 blur-md rounded-[100%]" />
+      </div>
+    );
+
+    // ==========================================
+    // FONDO ANIMADO (Objetos Cayendo)
+    // ==========================================
+
+    const FallingBackground = () => {
+      // Aumentamos a 35 objetos para compensar la variedad
+      const items = Array.from({ length: 35 }).map((_, i) => {
+        const type = Math.floor(Math.random() * 8); // Ahora 8 tipos
+        const xPos = Math.random() * 100; // vw
+        const delay = Math.random() * 20; // seconds
+        const duration = 15 + Math.random() * 25; // 15 to 40 seconds to fall
+        const scale = 0.5 + Math.random() * 1.5;
+        const rotateDir = Math.random() > 0.5 ? 360 : -360;
+
+        let icon;
+        switch(type) {
+          case 0: // Box (Logística)
+            icon = <><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></>;
+            break;
+          case 1: // Gear (Operaciones)
+            icon = <><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></>;
+            break;
+          case 2: // File (AFIP)
+            icon = <><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></>;
+            break;
+          case 3: // Brain (IA)
+            icon = <><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/></>;
+            break;
+          case 4: // Mate (Easter Egg Argentino)
+            icon = <><path d="M5 10c0 5.5 3 9 7 9s7-3.5 7-9H5z"/><path d="M14 10V4c0-1.1-.9-2-2-2"/></>;
+            break;
+          case 5: // Gamepad (Easter Egg Gaming)
+            icon = <><rect x="2" y="6" width="20" height="12" rx="4"/><circle cx="18" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><path d="M6 12h4M8 10v4"/></>;
+            break;
+          case 6: // Pokeball (Easter Egg Anime)
+            icon = <><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><line x1="2" y1="12" x2="9" y2="12"/><line x1="15" y1="12" x2="22" y2="12"/></>;
+            break;
+          case 7: // Dragon Ball (Esfera de 1 estrella)
+            icon = <><circle cx="12" cy="12" r="10"/><polygon points="12,5 14,9 18,9 15,12 16,16 12,14 8,16 9,12 6,9 10,9"/></>;
+            break;
+        }
+
+        return (
+          <motion.div
+            key={i}
+            initial={{ y: -100, x: `${xPos}vw`, rotate: 0, opacity: 0 }}
+            animate={{ 
+              y: '120vh', 
+              rotate: rotateDir,
+              opacity: [0, 0.35, 0.35, 0] 
+            }}
+            transition={{ 
+              repeat: Infinity, 
+              duration: duration, 
+              delay: delay,
+              ease: "linear"
+            }}
+            className="absolute text-brand-ai/30"
+            style={{ scale }}
+          >
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              {icon}
+            </svg>
+          </motion.div>
+        );
+      });
+
+      return (
+        <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+          {items}
+        </div>
+      );
+    };
+
+    // ==========================================
+    // MINI-APP: OPTIMIZADOR LOGÍSTICO (TSP)
+    // ==========================================
+
+    const LogisticsApp = ({ onClose }) => {
+      const [nodes, setNodes] = useState([]);
+      const [route, setRoute] = useState([]);
+      const [isOptimizing, setIsOptimizing] = useState(false);
+      const [metrics, setMetrics] = useState({ distance: 0, saved: 0 });
+
+      const handleCanvasClick = (e) => {
+        if (isOptimizing) return;
+        const rect = e.currentTarget.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        setNodes([...nodes, { x, y }]);
+        setRoute([]); // Reset route when new node added
+        setMetrics({ distance: 0, saved: 0 });
+      };
+
+      const optimizeRoute = () => {
+        if (nodes.length < 2) return;
+        setIsOptimizing(true);
+        
+        let unvisited = nodes.map((_, i) => i);
+        let current = 0;
+        let path = [0];
+        unvisited = unvisited.filter(i => i !== 0);
+        
+        let totalDist = 0;
+        let originalDist = 0;
+        for (let i = 0; i < nodes.length - 1; i++) {
+           originalDist += Math.hypot(nodes[i].x - nodes[i+1].x, nodes[i].y - nodes[i+1].y);
+        }
+        
+        while(unvisited.length > 0) {
+          let nearest = -1;
+          let minDist = Infinity;
+          const currNode = nodes[current];
+          
+          for(let i of unvisited) {
+            const candidate = nodes[i];
+            const dist = Math.hypot(currNode.x - candidate.x, currNode.y - candidate.y);
+            if (dist < minDist) {
+              minDist = dist;
+              nearest = i;
+            }
+          }
+          path.push(nearest);
+          totalDist += minDist;
+          current = nearest;
+          unvisited = unvisited.filter(i => i !== nearest);
+        }
+        
+        // Return to base
+        totalDist += Math.hypot(nodes[current].x - nodes[0].x, nodes[current].y - nodes[0].y);
+        path.push(0);
+        
+        const savedPercent = Math.max(0, Math.round(((originalDist - totalDist) / originalDist) * 100)) || 0;
+
+        setTimeout(() => {
+          setRoute(path);
+          setMetrics({ distance: Math.round(totalDist), saved: savedPercent > 0 ? savedPercent + Math.floor(Math.random()*15)+10 : 35 });
+          setIsOptimizing(false);
+        }, 1000); // Fake calculation delay for visual effect
+      };
+
+      let pathString = "";
+      if (route.length > 0) {
+        pathString = `M ${nodes[route[0]].x} ${nodes[route[0]].y} `;
+        for(let i=1; i < route.length; i++) {
+          pathString += `L ${nodes[route[i]].x} ${nodes[route[i]].y} `;
+        }
+      }
+
+      return (
+        <AnimatePresence>
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+            <motion.div initial={{ scale: 0.9, y: 20 }} animate={{ scale: 1, y: 0 }} className="relative w-full max-w-5xl max-h-[90vh] bg-[#0F172A] border border-brand-border rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+              
+              {/* Header */}
+              <div className="flex justify-between items-center p-4 border-b border-brand-border bg-[#1E293B] shrink-0">
+                <div className="flex items-center gap-3">
+                  <div className="p-2 bg-brand-logistic/10 rounded-lg text-brand-logistic">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  </div>
+                  <div>
+                    <h3 className="text-white font-bold text-lg leading-tight">AI Route Optimizer</h3>
+                    <p className="text-brand-logistic text-xs">Módulo Logístico Integrado</p>
+                  </div>
+                </div>
+                <button onClick={onClose} className="p-2 text-gray-400 hover:text-white rounded-lg hover:bg-white/10 transition-colors">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
+              </div>
+
+              {/* Body */}
+              <div className="flex flex-col md:flex-row flex-1 overflow-y-auto">
+                {/* Canvas Area */}
+                <div className="flex-1 relative bg-[#0B0F19] overflow-hidden cursor-crosshair min-h-[400px] md:min-h-[500px]" onClick={handleCanvasClick}>
+                  {/* Grid Lines */}
+                  <div className="absolute inset-0" style={{ backgroundImage: 'linear-gradient(#1E293B 1px, transparent 1px), linear-gradient(90deg, #1E293B 1px, transparent 1px)', backgroundSize: '40px 40px', opacity: 0.3 }} />
+                  
+                  <svg className="absolute inset-0 w-full h-full pointer-events-none">
+                    {route.length > 0 && (
+                      <motion.path
+                        d={pathString}
+                        fill="none"
+                        stroke="#3b82f6"
+                        strokeWidth="3"
+                        strokeDasharray="6 6"
+                        initial={{ pathLength: 0 }}
+                        animate={{ pathLength: 1 }}
+                        transition={{ duration: 1.5, ease: "easeInOut" }}
+                      />
+                    )}
+                  </svg>
+
+                  {/* Nodes */}
+                  {nodes.map((n, i) => (
+                    <motion.div
+                      key={i}
+                      initial={{ scale: 0 }} animate={{ scale: 1 }}
+                      className={`absolute w-6 h-6 -ml-3 -mt-3 rounded-full flex items-center justify-center pointer-events-none z-10 ${i === 0 ? 'bg-brand-logistic shadow-[0_0_15px_#3b82f6]' : 'bg-brand-card border border-brand-border shadow-lg'}`}
+                      style={{ left: n.x, top: n.y }}
+                    >
+                      {i === 0 ? <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> : <div className="w-2 h-2 rounded-full bg-gray-400" />}
+                    </motion.div>
+                  ))}
+
+                  {/* Truck Animation along Path */}
+                  {route.length > 0 && (
+                    <motion.div
+                      className="absolute w-8 h-8 -ml-4 -mt-4 bg-white rounded-md shadow-lg flex items-center justify-center z-20 text-xl"
+                      animate={{
+                        x: route.map(idx => nodes[idx].x),
+                        y: route.map(idx => nodes[idx].y),
+                      }}
+                      transition={{ duration: Math.max(3, route.length * 0.8), ease: "linear", repeat: Infinity, repeatType: "loop", repeatDelay: 1 }}
+                    >
+                      🚚
+                    </motion.div>
+                  )}
+
+                  {nodes.length === 0 && (
+                    <div className="absolute inset-0 flex flex-col items-center justify-center text-gray-500 pointer-events-none">
+                      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" className="mb-4 opacity-50"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                      <p className="font-medium text-lg text-white">Haz clic en el mapa para añadir entregas</p>
+                      <p className="text-sm text-gray-400 mt-2">El primer punto será tu Centro de Distribución Base</p>
+                    </div>
+                  )}
+                </div>
+
+                {/* Sidebar */}
+                <div className="w-full md:w-80 bg-[#1E293B] border-t md:border-t-0 md:border-l border-brand-border p-6 flex flex-col justify-between shrink-0">
+                  <div>
+                    <h4 className="text-white font-semibold mb-4">Panel de Control</h4>
+                    
+                    <div className="space-y-4 mb-6">
+                      <div className="bg-[#0B0F19] p-3 rounded-lg border border-brand-border">
+                        <p className="text-gray-400 text-xs mb-1">Puntos a visitar</p>
+                        <p className="text-white font-mono text-xl">{nodes.length}</p>
+                      </div>
+                      
+                      <div className="bg-[#0B0F19] p-3 rounded-lg border border-brand-border">
+                        <p className="text-gray-400 text-xs mb-1">Ahorro de Combustible (IA)</p>
+                        <p className="text-brand-logistic font-mono text-xl font-bold">{metrics.saved}%</p>
+                      </div>
+                    </div>
+
+                    <button
+                      onClick={optimizeRoute}
+                      disabled={nodes.length < 2 || isOptimizing}
+                      className={`w-full py-3 rounded-lg font-bold text-white transition-all shadow-lg flex justify-center items-center gap-2 ${nodes.length < 2 || isOptimizing ? 'bg-gray-600 opacity-50 cursor-not-allowed' : 'bg-brand-logistic hover:bg-blue-400 hover:shadow-[0_0_20px_#3b82f660]'}`}
+                    >
+                      {isOptimizing ? (
+                        <motion.svg animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 1, ease: "linear" }} width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></motion.svg>
+                      ) : (
+                        <><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polygon points="5 3 19 12 5 21 5 3"/></svg> Optimizar Ruta</>
+                      )}
+                    </button>
+                    
+                    <button onClick={() => {setNodes([]); setRoute([]); setMetrics({distance:0, saved:0})}} className="w-full mt-3 py-2 text-sm text-gray-400 hover:text-white transition-colors">
+                      Reiniciar Mapa
+                    </button>
+                  </div>
+                  
+                  {/* Business Value Explanation */}
+                  <div className="mt-4 text-sm text-gray-300 bg-brand-logistic/10 p-4 rounded-lg border border-brand-logistic/30 leading-relaxed">
+                    <strong className="text-brand-logistic block mb-2 text-base">¿Cómo ayuda esto a una empresa?</strong>
+                    En un entorno corporativo (integrado con Google Maps/Waze), la IA orquesta la distribución diaria dividiendo rutas entre flotas. Esto ahorra hasta un 30% en combustible, evita pagar horas extra innecesarias y garantiza ventanas de entrega precisas a los clientes.
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        </AnimatePresence>
+      );
+    };
+
+    // ==========================================
+    // MINI-APP: AUDITOR DE INVENTARIO (ANOMALY DETECTION)
+    // ==========================================
+
+    const AuditorApp = ({ onClose }) => {
+      const [isScanning, setIsScanning] = useState(false);
+      const [results, setResults] = useState(null);
+      
+      const runAudit = () => {
+        setIsScanning(true);
+        setResults(null);
+        setTimeout(() => {
+          // Fake anomalies
+          setResults({
+            totalScanned: "14,250",
+            anomalies: 3,
+            risk: "$2,450,000",
+            rows: [
+              { id: "SKU-992", phys: 140, syst: 140, status: "ok" },
+              { id: "SKU-993", phys: 21, syst: 450, status: "error", desc: "Faltante Físico grave" },
+              { id: "SKU-994", phys: 12, syst: 12, status: "ok" },
+              { id: "SKU-995", phys: 800, syst: 10, status: "error", desc: "Exceso no declarado" },
+              { id: "SKU-996", phys: 55, syst: 55, status: "ok" },
+              { id: "SKU-997", phys: 0, syst: 120, status: "error", desc: "Stock fantasma" },
+            ]
+          });
+          setIsScanning(false);
+        }, 1500);
+      };
+
+      return (
+        <AnimatePresence>
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+            <motion.div initial={{ scale: 0.9, y: 20 }} animate={{ scale: 1, y: 0 }} className="relative w-full max-w-5xl max-h-[90vh] bg-[#0F172A] border border-brand-border rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+              
+              {/* Header */}
+              <div className="flex justify-between items-center p-4 border-b border-brand-border bg-[#1E293B] shrink-0">
+                <div className="flex items-center gap-3">
+                  <div className="p-2 bg-brand-ops/10 rounded-lg text-brand-ops">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                  </div>
+                  <div>
+                    <h3 className="text-white font-bold text-lg leading-tight">AI Anomaly Detector (AFIP / Stock)</h3>
+                    <p className="text-brand-ops text-xs">Módulo de Auditoría Integrado</p>
+                  </div>
+                </div>
+                <button onClick={onClose} className="p-2 text-gray-400 hover:text-white rounded-lg hover:bg-white/10 transition-colors">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
+              </div>
+
+              {/* Body */}
+              <div className="flex flex-col md:flex-row flex-1 overflow-y-auto">
+                {/* Scanner Area */}
+                <div className="flex-1 relative bg-[#0B0F19] overflow-hidden p-6 flex flex-col min-h-[400px] md:min-h-[500px]">
+                  {!results && !isScanning && (
+                    <div className="flex-1 flex flex-col items-center justify-center text-gray-500">
+                      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" className="mb-4 opacity-50"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                      <p className="font-medium text-lg text-white">Base de datos de inventario lista</p>
+                      <p className="text-sm text-gray-400 mt-2">14,250 registros pendientes de conciliación fiscal.</p>
+                    </div>
+                  )}
+
+                  {isScanning && (
+                    <div className="flex-1 flex flex-col items-center justify-center text-brand-ops">
+                      <motion.svg animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 2, ease: "linear" }} width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></motion.svg>
+                      <p className="font-mono mt-4 animate-pulse">Cruzando bases de datos (Físico vs AFIP)...</p>
+                      <div className="w-64 h-2 bg-gray-800 rounded-full mt-4 overflow-hidden">
+                        <motion.div className="h-full bg-brand-ops" initial={{ width: 0 }} animate={{ width: "100%" }} transition={{ duration: 1.5 }} />
+                      </div>
+                    </div>
+                  )}
+
+                  {results && (
+                    <div className="flex-1 overflow-y-auto pr-2">
+                      <table className="w-full text-left text-sm text-gray-400">
+                        <thead className="text-xs text-gray-500 uppercase bg-[#1E293B] sticky top-0">
+                          <tr>
+                            <th className="px-4 py-3">SKU</th>
+                            <th className="px-4 py-3 text-right">Físico</th>
+                            <th className="px-4 py-3 text-right">Sistema/AFIP</th>
+                            <th className="px-4 py-3">Diagnóstico IA</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {results.rows.map((row, idx) => (
+                            <motion.tr 
+                              initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: idx * 0.1 }}
+                              key={idx} 
+                              className={`border-b border-brand-border/50 ${row.status === 'error' ? 'bg-red-900/20' : ''}`}
+                            >
+                              <td className="px-4 py-3 font-mono text-white">{row.id}</td>
+                              <td className="px-4 py-3 text-right">{row.phys}</td>
+                              <td className="px-4 py-3 text-right font-mono">{row.syst}</td>
+                              <td className="px-4 py-3">
+                                {row.status === 'error' ? (
+                                  <span className="text-red-400 flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> {row.desc}</span>
+                                ) : (
+                                  <span className="text-green-400 flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Conciliado</span>
+                                )}
+                              </td>
+                            </motion.tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                </div>
+
+                {/* Sidebar */}
+                <div className="w-full md:w-80 bg-[#1E293B] border-t md:border-t-0 md:border-l border-brand-border p-6 flex flex-col justify-between shrink-0">
+                  <div>
+                    <h4 className="text-white font-semibold mb-4">Panel de Auditoría</h4>
+                    
+                    <div className="space-y-4 mb-6">
+                      <div className="bg-[#0B0F19] p-3 rounded-lg border border-brand-border flex justify-between items-center">
+                        <span className="text-gray-400 text-xs">Registros Analizados</span>
+                        <span className="text-white font-mono">{results ? results.totalScanned : 0}</span>
+                      </div>
+                      
+                      <div className="bg-[#0B0F19] p-3 rounded-lg border border-red-900/50 flex justify-between items-center">
+                        <span className="text-red-400/80 text-xs">Anomalías Graves</span>
+                        <span className="text-red-400 font-mono font-bold text-lg">{results ? results.anomalies : 0}</span>
+                      </div>
+
+                      <div className="bg-red-900/20 p-4 rounded-lg border border-red-500/30">
+                        <p className="text-red-300 text-xs mb-1 uppercase tracking-wider font-bold">Riesgo Fiscal Evitado</p>
+                        <p className="text-red-400 font-mono text-2xl font-black">{results ? results.risk : "$0"}</p>
+                      </div>
+                    </div>
+
+                    <button
+                      onClick={runAudit}
+                      disabled={isScanning}
+                      className={`w-full py-3 rounded-lg font-bold text-white transition-all shadow-lg flex justify-center items-center gap-2 ${isScanning ? 'bg-gray-600 opacity-50 cursor-not-allowed' : 'bg-brand-ops hover:bg-purple-500 hover:shadow-[0_0_20px_#8B5CF660]'}`}
+                    >
+                      {isScanning ? "Procesando..." : "Ejecutar Auditoría IA"}
+                    </button>
+                  </div>
+                  
+                  {/* Business Value Text */}
+                  <div className="mt-4 text-sm text-gray-300 bg-brand-ops/10 p-4 rounded-lg border border-brand-ops/30 leading-relaxed">
+                    <strong className="text-brand-ops block mb-2 text-base">¿Cómo ayuda esto a una empresa?</strong>
+                    Automatiza el cruce de datos masivos entre el inventario físico real y lo declarado en AFIP. Detecta faltantes o excesos no declarados en segundos, previniendo multas millonarias, robos internos y reduciendo auditorías manuales de días a clics.
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        </AnimatePresence>
+      );
+    };
+
+    // ==========================================
+    // MINI-APP: AI ARCHITECT SIMULATOR (PROMPT ENGINEERING)
+    // ==========================================
+
+    const AIArchitectApp = ({ onClose }) => {
+      const [step, setStep] = useState(0); // 0: select problem, 1: generating, 2: result
+      const [problem, setProblem] = useState(null);
+      
+      const problems = [
+        { id: 1, title: "Automatizar Atención al Cliente", desc: "El equipo de soporte no da abasto con consultas repetitivas de WhatsApp." },
+        { id: 2, title: "Conciliación de Pagos vs Facturas", desc: "Contabilidad tarda 3 días en cruzar los pagos de MercadoPago con las facturas de AFIP." },
+        { id: 3, title: "Optimización de Inventario", desc: "Compramos mercadería de más por miedo a quedarnos sin stock, inmovilizando capital." }
+      ];
+
+      const results = {
+        1: {
+          prompt: "SYSTEM PROMPT:\nYou are an AI Customer Support Agent for an E-commerce. \nContext: You have access to the shipping API tool.\nInstructions:\n1. If user asks for order status, ALWAYS extract the tracking ID and call `get_shipping_status(id)`.\n2. Do NOT hallucinate shipping dates. If API fails, fallback to human agent.\n3. Keep responses under 50 words.",
+          json: "{\n  \"architecture\": \"Event-Driven\",\n  \"triggers\": [\"WhatsApp Webhook\"],\n  \"orchestrator\": \"LangChain / Make.com\",\n  \"llm\": \"gpt-4o-mini\",\n  \"tools\": [\"TrackingAPI\", \"ZendeskHandoff\"]\n}"
+        },
+        2: {
+          prompt: "SYSTEM PROMPT:\nYou are a Financial Data Extraction LLM.\nContext: You receive raw text from bank statements and XML invoices.\nInstructions:\n1. Extract [Amount, Date, Payer_CUIT].\n2. Match Payment to Invoice based on strict CUIT equality.\n3. Output ONLY valid JSON. No conversational text.",
+          json: "{\n  \"architecture\": \"Batch Pipeline\",\n  \"ingestion\": \"AWS S3 (PDF/XML)\",\n  \"processing\": \"AWS Textract + Parser\",\n  \"database\": \"PostgreSQL\",\n  \"dashboard\": \"Metabase\"\n}"
+        },
+        3: {
+          prompt: "SYSTEM PROMPT:\nYou are a Predictive Inventory Analyst AI.\nContext: You have access to 5 years of historical sales data.\nInstructions:\n1. Analyze seasonal trends for given SKU.\n2. Calculate the Reorder Point (ROP) and Economic Order Quantity (EOQ).\n3. Flag high-risk SKUs (Risk > 80%).",
+          json: "{\n  \"architecture\": \"Time-Series AI Forecasting\",\n  \"data_warehouse\": \"Google BigQuery\",\n  \"model\": \"Prophet / XGBoost\",\n  \"cron\": \"0 0 * * * (Daily Midnight)\",\n  \"output\": \"ERP API Integration\"\n}"
+        }
+      };
+
+      const selectProblem = (p) => {
+        setProblem(p);
+        setStep(1);
+        setTimeout(() => {
+          setStep(2);
+        }, 2500); // 2.5s generation time
+      };
+
+      return (
+        <AnimatePresence>
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+            <motion.div initial={{ scale: 0.9, y: 20 }} animate={{ scale: 1, y: 0 }} className="relative w-full max-w-5xl max-h-[90vh] bg-[#0F172A] border border-brand-border rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+              
+              {/* Header */}
+              <div className="flex justify-between items-center p-4 border-b border-brand-border bg-[#1E293B] shrink-0">
+                <div className="flex items-center gap-3">
+                  <div className="p-2 bg-brand-ai/10 rounded-lg text-brand-ai">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                  </div>
+                  <div>
+                    <h3 className="text-white font-bold text-lg leading-tight">AI System Architect</h3>
+                    <p className="text-brand-ai text-xs">Módulo de Prompt Engineering</p>
+                  </div>
+                </div>
+                <button onClick={onClose} className="p-2 text-gray-400 hover:text-white rounded-lg hover:bg-white/10 transition-colors">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
+              </div>
+
+              {/* Body */}
+              <div className="flex flex-col md:flex-row flex-1 overflow-y-auto">
+                {/* Terminal Area */}
+                <div className="flex-1 relative bg-[#090D14] overflow-hidden p-6 flex flex-col min-h-[400px] md:min-h-[500px] font-mono">
+                  
+                  {step === 0 && (
+                    <div className="flex-1 flex flex-col items-center justify-center">
+                      <p className="text-brand-ai mb-6 text-center text-lg">&gt; INGRESA UN PROBLEMA DE NEGOCIO_</p>
+                      <div className="grid grid-cols-1 gap-4 w-full max-w-lg">
+                        {problems.map(p => (
+                          <button 
+                            key={p.id} onClick={() => selectProblem(p)}
+                            className="text-left p-4 rounded bg-[#1E293B] border border-brand-border hover:border-brand-ai hover:bg-[#1E293B]/80 transition-all"
+                          >
+                            <h5 className="text-white font-sans font-bold mb-1">{p.title}</h5>
+                            <p className="text-gray-400 text-xs font-sans mt-1">{p.desc}</p>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {step === 1 && (
+                    <div className="flex-1 flex flex-col text-brand-ai space-y-3 mt-4">
+                      <p>&gt; Analizando requerimiento: "{problem.title}"...</p>
+                      <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}>&gt; Extrayendo entidades clave...</motion.p>
+                      <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.0 }}>&gt; Diseñando arquitectura de software (JSON)...</motion.p>
+                      <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.5 }}>&gt; Redactando System Prompt para LLM Core...</motion.p>
+                      <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.0 }} className="animate-pulse">&gt; Compilando solución_</motion.p>
+                    </div>
+                  )}
+
+                  {step === 2 && (
+                    <div className="flex-1 overflow-y-auto space-y-6">
+                      <div className="mb-4 pb-4 border-b border-brand-border/30">
+                        <p className="text-gray-500 text-xs mb-1 font-sans font-semibold uppercase tracking-wider">Problema de Negocio (Input):</p>
+                        <p className="text-white text-base">"{problem.desc}"</p>
+                      </div>
+
+                      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div>
+                          <p className="text-brand-ai text-xs mb-2 flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 17l6-6-6-6"/><path d="M12 19h8"/></svg> System Prompt Generado</p>
+                          <div className="bg-[#05080C] p-4 rounded border border-brand-border/50 text-green-400 text-sm whitespace-pre-wrap leading-relaxed shadow-inner font-mono">
+                            {results[problem.id].prompt}
+                          </div>
+                        </div>
+                        <div>
+                          <p className="text-brand-logistic text-xs mb-2 flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg> Arquitectura Técnica (JSON)</p>
+                          <div className="bg-[#05080C] p-4 rounded border border-brand-border/50 text-blue-400 text-sm whitespace-pre-wrap leading-relaxed shadow-inner font-mono">
+                            {results[problem.id].json}
+                          </div>
+                        </div>
+                      </div>
+                      <div className="pt-4 flex justify-end">
+                         <button onClick={() => setStep(0)} className="text-gray-400 hover:text-white font-sans text-sm border-b border-gray-600 hover:border-white transition-all pb-1">Probar otro caso</button>
+                      </div>
+                    </div>
+                  )}
+
+                </div>
+
+                {/* Sidebar */}
+                <div className="w-full md:w-80 bg-[#1E293B] border-t md:border-t-0 md:border-l border-brand-border p-6 flex flex-col shrink-0">
+                  <h4 className="text-white font-semibold mb-4">Métricas de Arquitectura</h4>
+                  
+                  <div className="space-y-4 mb-auto">
+                    <div className="bg-[#0B0F19] p-3 rounded-lg border border-brand-border">
+                      <p className="text-gray-400 text-xs mb-1">Reducción de Tiempo de Desarrollo</p>
+                      <p className="text-brand-ai font-mono text-xl font-bold">~ 75%</p>
+                    </div>
+                    <div className="bg-[#0B0F19] p-3 rounded-lg border border-brand-border">
+                      <p className="text-gray-400 text-xs mb-1">Costo de Inferencia Estimado</p>
+                      <p className="text-white font-mono text-lg">$0.002 / run</p>
+                    </div>
+                  </div>
+                  
+                  {/* Business Value Text */}
+                  <div className="mt-6 text-sm text-gray-300 bg-brand-ai/10 p-4 rounded-lg border border-brand-ai/30 leading-relaxed">
+                    <strong className="text-brand-ai block mb-2 text-base">¿Cómo ayuda esto a una empresa?</strong>
+                    Cualquiera puede "usar ChatGPT", pero pocos pueden <strong>Ingenierizar Prompts</strong> a nivel de sistema. Al traducir necesidades de negocio en Arquitecturas JSON y Prompts estrictos, se crean sistemas de software automatizados que no alucinan, reemplazando procesos manuales y ahorrando miles de dólares.
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        </AnimatePresence>
+      );
+    };
+
+    // ==========================================
+    // DATOS DEL CV Y ESTRUCTURA DE ZONAS
+    // ==========================================
+
+    const cvData = {
+      header: {
+        name: "EXEQUIEL ABRAHAM",
+        title: "Director Técnico de Producto & Líder de Operaciones",
+        subtitle: "(AI-Augmented Architecture)",
+      },
+      zones: [
+        {
+          id: "logistica",
+          title: "Logística y Distribución",
+          subtitle: "Transporte de Carga & People Plus (2014 - 2024)",
+          color: "brand-logistic",
+          hex: "#3b82f6",
+          animation: <AnimationLogistics />,
+          content: (
+            <div className="space-y-6 text-gray-300">
+              <p>Experiencia profunda en logística de última milla, administración de flotas y asegurar la integridad de datos masivos. He coordinado tanto el transporte pesado a nivel nacional como la distribución minorista de alta demanda.</p>
+              <ul className="list-disc pl-5 space-y-2 text-sm md:text-base">
+                <li><strong className="text-white">Transporte de Carga:</strong> Coordinación de flota pesada y rutas bajo entornos críticos, cumpliendo plazos estrictos.</li>
+                <li><strong className="text-white">People Plus:</strong> Administración de pedidos masivos mediante flujos avanzados en Google Sheets/Excel.</li>
+                <li><strong className="text-white">Estrategia de Última Milla:</strong> Optimización de re-visitas y contacto directo con el cliente para elevar la tasa de éxito de entregas.</li>
+              </ul>
+            </div>
+          )
+        },
+        {
+          id: "operaciones",
+          title: "Operaciones y Auditoría",
+          subtitle: "AUTOMAX REPUESTOS (Jun 2024 - Presente)",
+          color: "brand-ops",
+          hex: "#8B5CF6",
+          animation: <AnimationOperations />,
+          content: (
+            <div className="space-y-6 text-gray-300">
+              <p>Liderazgo operativo en un entorno comercial intensivo, integrando la lógica administrativa y el cumplimiento fiscal (AFIP) con estrategias de digitalización rápida impulsadas por IA.</p>
+              <ul className="list-disc pl-5 space-y-2 text-sm md:text-base">
+                <li><strong className="text-white">Auditoría Estratégica:</strong> Liderazgo en auditorías de stock masivo para asegurar la integridad total de los activos de la empresa.</li>
+                <li><strong className="text-white">Gestión Fiscal (AFIP):</strong> Generación y coordinación de reportes técnicos precisos para el estricto cumplimiento normativo.</li>
+                <li><strong className="text-white">Optimización Digital:</strong> Reducción de cuellos de botella implementando lógicas estructuradas para el procesamiento de capital.</li>
+              </ul>
+            </div>
+          )
+        },
+        {
+          id: "ia_tech",
+          title: "Inteligencia Artificial y Producto",
+          subtitle: "Stack Técnico y Proyectos AI-Augmented",
+          color: "brand-ai",
+          hex: "#10B981",
+          animation: <AnimationAI />,
+          content: (
+            <div className="space-y-6 text-gray-300">
+              <p>Especialización en <strong className="text-brand-ai font-semibold">Desarrollo Asistido por IA</strong>. Traduzco requerimientos operativos complejos en prompts precisos para orquestar la construcción de plataformas funcionales a velocidad récord.</p>
+
+              <div className="grid md:grid-cols-2 gap-4 mt-4">
+                <div className="bg-brand-bg/50 border border-brand-border p-4 rounded-lg">
+                  <h4 className="text-white font-medium mb-2 flex items-center gap-2">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2" /></svg>
+                    E-Commerce Automotriz
+                  </h4>
+                  <p className="text-sm text-gray-400">Marketplace full-stack en Next.js. Autenticación, dashboard, carrito de compras y cruce de referencias OEM.</p>
+                </div>
+                <div className="bg-brand-bg/50 border border-brand-border p-4 rounded-lg">
+                  <h4 className="text-white font-medium mb-2 flex items-center gap-2">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
+                    Bot Cobranzas WhatsApp
+                  </h4>
+                  <p className="text-sm text-gray-400">Ejecutable Python/Node.js para Windows. Automatización de gestión de deudas sincronizada con base local.</p>
+                </div>
+              </div>
+            </div>
+          )
+        },
+        {
+          id: "educacion",
+          title: "Formación Académica",
+          subtitle: "UTN FRSR & Autodidacta",
+          color: "brand-edu",
+          hex: "#F59E0B",
+          animation: <AnimationEducation />,
+          content: (
+            <div className="space-y-6 text-gray-300">
+              <p>Formación híbrida combinando la estructura universitaria formal con el dinamismo del aprendizaje autodidacta continuo en tecnologías de vanguardia.</p>
+              <div className="flex gap-4 p-4 rounded-lg border border-brand-border bg-brand-bg/50">
+                <div>
+                  <h4 className="text-white font-semibold">Tecnicatura Superior en Programación</h4>
+                  <p className="text-gray-400">Universidad Tecnológica Nacional (UTN FRSR)</p>
+                  <p className="text-brand-edu text-sm font-medium mt-1">2025 - Presente</p>
+                </div>
+              </div>
+              <div className="flex gap-4 p-4 rounded-lg border border-brand-border bg-brand-bg/50">
+                <div>
+                  <h4 className="text-white font-semibold">Especialización en Desarrollo Asistido por IA</h4>
+                  <p className="text-gray-400">Aprendizaje intensivo autodidacta (Prompt Engineering, Orquestación)</p>
+                  <p className="text-brand-edu text-sm font-medium mt-1">2024 - Presente</p>
+                </div>
+              </div>
+            </div>
+          )
+        }
+      ]
+    };
+
+    // ==========================================
+    // COMPONENTE PRINCIPAL DEL PORTFOLIO
+    // ==========================================
+
+    function PortfolioGame() {
+      const [activeZone, setActiveZone] = useState(null);
+      const [contactModal, setContactModal] = useState(null); // 'whatsapp' o 'linkedin' o 'email'
+      const [showCoverLetter, setShowCoverLetter] = useState(false);
+      const [showAppModal, setShowAppModal] = useState(false);
+      const [showAuditorModal, setShowAuditorModal] = useState(false);
+      const [showAIAppModal, setShowAIAppModal] = useState(false);
+
+      const activeZoneData = cvData.zones.find(z => z.id === activeZone);
+
+      return (
+        <div className="relative w-screen h-screen bg-brand-bg text-gray-200 tech-bg overflow-y-auto overflow-x-hidden flex flex-col items-center">
+          <FallingBackground />
+          {/* Header Global */}
+          <motion.header
+            initial={{ y: -50, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            className="w-full max-w-6xl mx-auto p-6 md:p-10 text-center z-10"
+          >
+            <div className="inline-block px-8 py-6 rounded-2xl bg-brand-card/60 backdrop-blur-md border border-brand-border shadow-2xl">
+              <h1 className="text-3xl md:text-5xl font-black tracking-tight text-white mb-2 uppercase">
+                {cvData.header.name}
+              </h1>
+              <div className="flex flex-col md:flex-row items-center justify-center gap-3">
+                <span className="text-gray-300 font-medium text-lg">
+                  {cvData.header.title}
+                </span>
+                <span className="hidden md:inline text-brand-border text-xl">|</span>
+                <span className="text-brand-ai font-medium text-lg bg-brand-ai/10 px-3 py-1 rounded-full border border-brand-ai/20">
+                  {cvData.header.subtitle}
+                </span>
+              </div>
+              <p className="mt-4 text-gray-400 text-sm md:text-base max-w-2xl mx-auto">
+                Estratega de operaciones experto en administración y AFIP, con un enfoque técnico centrado en el desarrollo ágil de software 100% impulsado por Inteligencia Artificial.
+              </p>
+
+              <div className="flex flex-col sm:flex-row justify-center gap-4 mt-6">
+                <button 
+                  onClick={() => setShowCoverLetter(true)}
+                  className="bg-white text-black font-bold py-2.5 px-6 rounded-full hover:bg-gray-200 transition-colors shadow-lg shadow-white/10 text-sm md:text-base"
+                >
+                  Leer Carta de Presentación
+                </button>
+                <a 
+                  href="EXEQUIEL%20ABRAHAM.pdf"
+                  target="_blank" rel="noreferrer"
+                  className="bg-brand-bg border border-brand-border text-white font-medium py-2.5 px-6 rounded-full hover:border-gray-500 hover:bg-brand-card transition-colors flex items-center justify-center gap-2 text-sm md:text-base"
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                  Abrir CV (PDF)
+                </a>
+              </div>
+
+              {/* Botones de Aplicaciones Embebidas */}
+              <div className="mt-6 flex flex-wrap justify-center gap-3 md:gap-4">
+                <button
+                  onClick={() => setShowAppModal(true)}
+                  className="px-5 py-2.5 rounded-full font-bold bg-gradient-to-r from-brand-logistic/20 to-brand-ai/20 border border-brand-logistic/50 text-white hover:border-brand-ai hover:shadow-[0_0_30px_rgba(16,185,129,0.4)] transition-all flex items-center gap-2 relative overflow-hidden group text-sm"
+                >
+                  <motion.div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" strokeWidth="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                  Logística
+                </button>
+
+                <button
+                  onClick={() => setShowAuditorModal(true)}
+                  className="px-5 py-2.5 rounded-full font-bold bg-gradient-to-r from-brand-ops/20 to-brand-ai/20 border border-brand-ops/50 text-white hover:border-brand-ai hover:shadow-[0_0_30px_rgba(139,92,246,0.4)] transition-all flex items-center gap-2 relative overflow-hidden group text-sm"
+                >
+                  <motion.div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" strokeWidth="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                  Auditoría AFIP
+                </button>
+
+                <button
+                  onClick={() => setShowAIAppModal(true)}
+                  className="px-5 py-2.5 rounded-full font-bold bg-gradient-to-r from-brand-ai/20 to-[#38BDF8]/20 border border-brand-ai/50 text-white hover:border-[#38BDF8] hover:shadow-[0_0_30px_rgba(56,189,248,0.4)] transition-all flex items-center gap-2 relative overflow-hidden group text-sm"
+                >
+                  <motion.div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" strokeWidth="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                  Arquitectura IA
+                </button>
+              </div>
+
+              <div className="flex flex-wrap justify-center gap-4 md:gap-6 mt-6 border-t border-brand-border/50 pt-5">
+                <button onClick={() => setContactModal('email')} className="text-gray-400 hover:text-white transition-colors flex items-center gap-2 text-sm">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>
+                  Email
+                </button>
+                <button onClick={() => setContactModal('linkedin')} className="text-gray-400 hover:text-white transition-colors flex items-center gap-2 text-sm">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect width="4" height="12" x="2" y="9" /><circle cx="4" cy="4" r="2" /></svg>
+                  LinkedIn
+                </button>
+                <button onClick={() => setContactModal('whatsapp')} className="text-gray-400 hover:text-green-400 transition-colors flex items-center gap-2 text-sm">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  WhatsApp
+                </button>
+              </div>
+            </div>
+          </motion.header>
+
+          {/* Grilla Temática del Mapa */}
+          <main className="w-full max-w-6xl mx-auto p-6 grid grid-cols-1 md:grid-cols-2 gap-8 pb-20 z-10">
+            {cvData.zones.map((zone, i) => (
+              <motion.div
+                key={zone.id}
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: i * 0.1, duration: 0.5 }}
+                whileHover={{ scale: 1.02, y: -5 }}
+                className={`relative group cursor-pointer rounded-2xl bg-brand-card/80 backdrop-blur-sm border border-brand-border hover:border-${zone.color} shadow-xl hover:shadow-[0_10px_40px_${zone.hex}40] transition-all duration-300 overflow-hidden flex flex-col`}
+                onClick={() => setActiveZone(zone.id)}
+              >
+                {/* Animación Visual Superior */}
+                <div className="p-6 pb-0">
+                  {zone.animation}
+                </div>
+
+                {/* Textos Inferiores */}
+                <div className="p-6 flex-grow flex flex-col justify-end">
+                  <div className={`w-12 h-1 mb-4 rounded-full bg-${zone.color}`} />
+                  <h3 className="text-2xl font-bold text-white mb-1 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-gray-400 transition-all">
+                    {zone.title}
+                  </h3>
+                  <p className={`text-sm font-medium text-${zone.color} mb-3`}>
+                    {zone.subtitle}
+                  </p>
+                  <div className="flex items-center text-gray-500 text-sm font-semibold uppercase tracking-wider group-hover:text-white transition-colors mt-auto pt-4 border-t border-brand-border/50">
+                    <span>Explorar Módulo</span>
+                    <svg className="ml-2 w-4 h-4 transform group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </main>
+          
+          {/* Embedded Apps Modals */}
+          {showAppModal && <LogisticsApp onClose={() => setShowAppModal(false)} />}
+          {showAuditorModal && <AuditorApp onClose={() => setShowAuditorModal(false)} />}
+          {showAIAppModal && <AIArchitectApp onClose={() => setShowAIAppModal(false)} />}
+
+          <div className="w-full border-y border-brand-border/50 bg-brand-bg/50 py-4 mt-auto mb-8 overflow-hidden flex whitespace-nowrap relative z-10">
+            <motion.div
+              animate={{ x: [0, -1000] }}
+              transition={{ repeat: Infinity, ease: "linear", duration: 20 }}
+              className="flex gap-12 items-center text-brand-ai/70 font-mono text-sm tracking-widest uppercase"
+            >
+              {[...Array(4)].map((_, i) => (
+                <React.Fragment key={i}>
+                  <span>Next.js</span> • <span>React</span> • <span>Python</span> • <span>Node.js</span> • <span>Prompt Engineering</span> • <span>Tailwind CSS</span> • <span>Gestión AFIP</span> • <span>Auditoría de Stock</span> • <span>Estrategia Logística</span> • 
+                </React.Fragment>
+              ))}
+            </motion.div>
+          </div>
+
+          <AnimatePresence>
+            {showCoverLetter && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="fixed inset-0 z-[60] flex items-center justify-center bg-brand-bg/95 backdrop-blur-md p-4 md:p-8"
+                onClick={() => setShowCoverLetter(false)}
+              >
+                <motion.div
+                  initial={{ scale: 0.95, y: 20, opacity: 0 }}
+                  animate={{ scale: 1, y: 0, opacity: 1 }}
+                  exit={{ scale: 0.95, y: 20, opacity: 0 }}
+                  transition={{ type: "spring", damping: 25, stiffness: 300 }}
+                  onClick={(e) => e.stopPropagation()} 
+                  className="bg-brand-card border border-brand-border rounded-2xl w-full max-w-3xl shadow-[0_0_50px_rgba(0,0,0,0.5)] relative overflow-hidden flex flex-col max-h-[90vh]"
+                >
+                  <div className="px-6 md:px-8 py-5 md:py-6 border-b border-brand-border flex justify-between items-center bg-white/[0.02]">
+                    <h2 className="text-xl md:text-2xl font-bold text-white flex items-center gap-3">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10B981" strokeWidth="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                      Executive Summary
+                    </h2>
+                    <button onClick={() => setShowCoverLetter(false)} className="text-gray-400 hover:text-white transition-colors bg-brand-bg/50 hover:bg-brand-bg rounded-full p-2">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                    </button>
+                  </div>
+                  
+                  <div className="p-6 md:p-8 overflow-y-auto text-gray-300 leading-relaxed space-y-5 md:space-y-6 text-sm md:text-base">
+                    <p className="text-xl text-white font-semibold">Hola. Soy Exequiel Abraham.</p>
+                    <p>
+                      Mi perfil no es el de un desarrollador tradicional. Vengo de las <strong>trincheras operativas</strong>: he coordinado distribución nacional de carga pesada, auditado inventarios masivos y asegurado el cumplimiento fiscal (AFIP) en entornos comerciales de altísima presión.
+                    </p>
+                    <p>
+                      Sé exactamente cómo el software falla cuando choca con la realidad operativa. Por eso, decidí especializarme en <strong>Desarrollo Asistido por Inteligencia Artificial</strong>. 
+                    </p>
+                    <p>
+                      No me limito a escribir código; utilizo <strong>Prompt Engineering avanzado y orquestación con IA</strong> para traducir reglas de negocio complejas en plataformas 100% funcionales (como Marketplaces o Bots automatizados) a una velocidad que los equipos tradicionales no pueden igualar.
+                    </p>
+                    <div className="bg-brand-ai/10 border border-brand-ai/20 p-5 md:p-6 rounded-xl mt-4 shadow-inner">
+                      <h4 className="text-white font-semibold mb-3">Mi propuesta de valor para su empresa:</h4>
+                      <ul className="list-disc pl-5 space-y-3 text-gray-300">
+                        <li><strong className="text-brand-ai">Visión de Negocio:</strong> Construyo herramientas pensando en el ROI, la eficiencia del stock y el marco legal, no solo en la estética.</li>
+                        <li><strong className="text-brand-ai">Velocidad de Ejecución:</strong> Utilizo el poder de la IA para iterar, desarrollar y desplegar soluciones en semanas, no meses.</li>
+                        <li><strong className="text-brand-ai">Liderazgo Probado:</strong> He liderado equipos y flujos críticos de logística y auditoría. No me paralizan las decisiones difíciles.</li>
+                      </ul>
+                    </div>
+                    <p className="font-medium text-white pt-4 text-center md:text-left">
+                      Si buscan un líder técnico que entienda tanto de servidores y código como de balances contables y logística de última milla, me encantaría conversar.
+                    </p>
+                    
+                    <div className="pt-6 border-t border-brand-border flex justify-end">
+                      <button 
+                        onClick={() => setShowCoverLetter(false)}
+                        className="bg-brand-ai text-brand-bg font-bold py-2 px-6 rounded-lg hover:bg-emerald-400 transition-colors shadow-lg shadow-brand-ai/20"
+                      >
+                        Cerrar y ver Portfolio
+                      </button>
+                    </div>
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Modal / Glassmorphism */}
+          <AnimatePresence>
+            {activeZone && activeZoneData && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="fixed inset-0 z-50 flex items-center justify-center bg-brand-bg/90 backdrop-blur-lg p-4 md:p-8"
+                onClick={() => setActiveZone(null)}
+              >
+                <motion.div
+                  initial={{ scale: 0.95, y: 20, opacity: 0 }}
+                  animate={{ scale: 1, y: 0, opacity: 1 }}
+                  exit={{ scale: 0.95, y: 20, opacity: 0 }}
+                  transition={{ type: "spring", damping: 25, stiffness: 300 }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="bg-brand-card border border-brand-border rounded-2xl w-full max-w-4xl shadow-[0_0_50px_rgba(0,0,0,0.5)] relative overflow-hidden flex flex-col max-h-[90vh]"
+                >
+                  {/* Línea decorativa top */}
+                  <div className={`absolute top-0 left-0 w-full h-1.5 bg-${activeZoneData.color}`} />
+
+                  {/* Header Modal */}
+                  <div className="px-8 py-6 border-b border-brand-border flex justify-between items-start bg-white/[0.02]">
+                    <div>
+                      <h2 className="text-3xl font-bold text-white mb-2">
+                        {activeZoneData.title}
+                      </h2>
+                      <p className={`text-${activeZoneData.color} font-medium`}>
+                        {activeZoneData.subtitle}
+                      </p>
+                    </div>
+                    <button
+                      onClick={() => setActiveZone(null)}
+                      className="w-10 h-10 rounded-full bg-brand-border/50 hover:bg-brand-border text-gray-400 hover:text-white flex items-center justify-center transition-colors"
+                    >
+                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M13 1L1 13M1 1L13 13" />
+                      </svg>
+                    </button>
+                  </div>
+
+                  {/* Body Modal */}
+                  <div className="p-8 overflow-y-auto text-lg leading-relaxed">
+                    {activeZoneData.content}
+                  </div>
+
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Modal de Contacto (QR y Link) */}
+          <AnimatePresence>
+            {contactModal && (() => {
+              const modalInfo = {
+                whatsapp: {
+                  icon: <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>,
+                  title: 'Chat Directo',
+                  url: 'https://wa.me/5493815990010',
+                  btnText: 'Abrir en WhatsApp',
+                  colorIcon: 'bg-green-100 text-green-600',
+                  colorBtn: 'bg-green-500 hover:bg-green-600 shadow-green-500/30'
+                },
+                linkedin: {
+                  icon: <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect width="4" height="12" x="2" y="9" /><circle cx="4" cy="4" r="2" /></svg>,
+                  title: 'Perfil de LinkedIn',
+                  url: 'https://www.linkedin.com/in/exequiel-abraham13/',
+                  btnText: 'Visitar Perfil LinkedIn',
+                  colorIcon: 'bg-blue-100 text-blue-600',
+                  colorBtn: 'bg-blue-600 hover:bg-blue-700 shadow-blue-600/30'
+                },
+                email: {
+                  icon: <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>,
+                  title: 'Redactar Email',
+                  url: 'mailto:exequiel.abraham.13@gmail.com',
+                  btnText: 'Enviar Email',
+                  colorIcon: 'bg-rose-100 text-rose-600',
+                  colorBtn: 'bg-rose-500 hover:bg-rose-600 shadow-rose-500/30'
+                }
+              }[contactModal];
+
+              return (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="fixed inset-0 z-[60] flex items-center justify-center bg-brand-bg/90 backdrop-blur-lg p-4"
+                  onClick={() => setContactModal(null)}
+                >
+                  <motion.div
+                    initial={{ scale: 0.9, y: 20, opacity: 0 }}
+                    animate={{ scale: 1, y: 0, opacity: 1 }}
+                    exit={{ scale: 0.9, y: 20, opacity: 0 }}
+                    transition={{ type: "spring", damping: 25, stiffness: 300 }}
+                    onClick={(e) => e.stopPropagation()} 
+                    className="bg-white rounded-3xl p-8 max-w-sm w-full shadow-2xl flex flex-col items-center text-center relative"
+                  >
+                    <button onClick={() => setContactModal(null)} className="absolute top-4 right-4 text-gray-400 hover:text-gray-800 bg-gray-100 hover:bg-gray-200 rounded-full p-2 transition-colors">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                    </button>
+                    
+                    <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mb-4 ${modalInfo.colorIcon}`}>
+                      {modalInfo.icon}
+                    </div>
+                    
+                    <h3 className="text-2xl font-bold text-gray-900 mb-2">
+                      {modalInfo.title}
+                    </h3>
+                    <p className="text-gray-500 text-sm mb-6 leading-relaxed">
+                      Escanea el código QR con tu celular o usa el botón inferior para abrir el enlace directamente.
+                    </p>
+                    
+                    <div className="bg-gray-50 p-2 rounded-2xl border border-gray-100 shadow-inner mb-6">
+                      <img 
+                        src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(modalInfo.url)}&margin=0`} 
+                        alt={`QR Code ${contactModal}`} 
+                        className="w-48 h-48 rounded-xl"
+                      />
+                    </div>
+                    
+                    <a 
+                      href={modalInfo.url} 
+                      target="_blank" rel="noreferrer"
+                      className={`w-full py-3 px-4 rounded-xl font-bold text-white transition-all transform hover:scale-105 shadow-lg ${modalInfo.colorBtn}`}
+                    >
+                      {modalInfo.btnText}
+                    </a>
+                  </motion.div>
+                </motion.div>
+              );
+            })()}
+          </AnimatePresence>
+
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<PortfolioGame />);
+  </script>
+</body>
+
+</html>
